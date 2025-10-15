@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>햄소토 계산기</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="햄소토 계산기">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <div class="card">
+      <div class="header">
+        <div class="title">
+          <img src="icon-192.png" alt="hamster icon">
+          <div class="h1">햄소토 계산기</div>
+        </div>
+        <button id="modeToggle" aria-label="angle mode">RAD</button>
+      </div>
+
+      <div class="hamster-wrap">
+        <button class="hamster-btn" aria-label="Open calculator">
+          <img src="hamster.svg" alt="귀여운 햄스터" style="width:100%; border-radius:12px;">
+        </button>
+      </div>
+      <div class="hint">햄스터를 톡! 누르면 계산기가 나타나요.</div>
+
+      <div class="calc" role="application" aria-label="공학 계산기">
+        <div class="screen">
+          <div class="expr" aria-live="polite">0</div>
+          <div class="result" aria-live="polite">0</div>
+        </div>
+        <div class="keys">
+          <button class="key op" data-v="AC">AC</button>
+          <button class="key op" data-v="DEL">DEL</button>
+          <button class="key op" data-v="(">(</button>
+          <button class="key op" data-v=")">)</button>
+          <button class="key op" data-v="^">^</button>
+          <button class="key op" data-v="%">%</button>
+
+          <button class="key op" data-v="sin(">sin</button>
+          <button class="key op" data-v="cos(">cos</button>
+          <button class="key op" data-v="tan(">tan</button>
+          <button class="key op" data-v="asin(">asin</button>
+          <button class="key op" data-v="acos(">acos</button>
+          <button class="key op" data-v="atan(">atan</button>
+
+          <button class="key op" data-v="sinh(">sinh</button>
+          <button class="key op" data-v="cosh(">cosh</button>
+          <button class="key op" data-v="tanh(">tanh</button>
+          <button class="key op" data-v="ln(">ln</button>
+          <button class="key op" data-v="log(">log</button>
+          <button class="key op" data-v="sqrt(">√</button>
+
+          <button class="key" data-v="7">7</button>
+          <button class="key" data-v="8">8</button>
+          <button class="key" data-v="9">9</button>
+          <button class="key op" data-v="/">÷</button>
+          <button class="key op" data-v="inv(">1/x</button>
+          <button class="key op" data-v="abs(">|x|</button>
+
+          <button class="key" data-v="4">4</button>
+          <button class="key" data-v="5">5</button>
+          <button class="key" data-v="6">6</button>
+          <button class="key op" data-v="*">×</button>
+          <button class="key op" data-v="^2">x^2</button>
+          <button class="key op" data-v="!">n!</button>
+
+          <button class="key" data-v="1">1</button>
+          <button class="key" data-v="2">2</button>
+          <button class="key" data-v="3">3</button>
+          <button class="key op" data-v="-">−</button>
+          <button class="key op" data-v="pi">π</button>
+          <button class="key op" data-v="e">e</button>
+
+          <button class="key span2" data-v="0">0</button>
+          <button class="key" data-v=".">.</button>
+          <button class="key op" data-v="+">+</button>
+          <button class="key op" data-v="Ans">Ans</button>
+          <button class="key equal span2" data-v="=">=</button>
+        </div>
+      </div>
+
+      <div class="footer">© 2025 햄소토</div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // x^2, n! 등 일부 버튼의 편의 처리
+    document.addEventListener('click', (e)=>{
+      const btn = e.target.closest('.key');
+      if(!btn) return;
+      const v = btn.dataset.v;
+      const exprEl = document.querySelector('.expr');
+      if(v === '^2'){
+        // 직전 수식에 ^2 추가
+        const ev = new Event('click'); // no-op
+      }
+    });
+  </script>
+</body>
+</html>
